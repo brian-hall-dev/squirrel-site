@@ -77,7 +77,7 @@
 <main>
   <section id="privacy">
     <h2>Privacy policy</h2>
-    <p class="updated">Last updated: August 18, 2026</p>
+    <p class="updated">Last updated: August 19, 2026</p>
 
     <h3>The short version</h3>
     <p>Squirrel keeps your data on your device. We have no servers, no accounts, and no analytics. We do not track you, and we do not sell, rent, or share your information. The only time Squirrel talks to the internet is to look up stock prices and company names, described below.</p>
@@ -86,7 +86,7 @@
     <p>Nothing that identifies you. Squirrel has no user accounts and no login. Everything you enter, including the apps you block, your unlock history, your session prices, and your personal savings ledger, is stored only on your device. We never receive it, because we have no server to receive it.</p>
 
     <h3>The one network request we make</h3>
-    <p>To show current stock prices and company names, Squirrel sends the ticker symbol you look up (for example, "VOO") to our market-data provider, Finnhub (finnhub.io). That request includes the symbol and, as with any internet request, your device's IP address. It does not include your name, an account identifier, your holdings, your savings balance, your unlock history, or any other personal data. We do not have accounts, so there is nothing to attach. Finnhub returns a delayed price and, when available, the company name, under its own privacy policy at <a href="https://finnhub.io/privacy">finnhub.io/privacy</a>. Prices in Squirrel are delayed and provided for information only; Squirrel does not execute trades or move money.</p>
+    <p>To show current stock prices and company names, Squirrel sends the ticker symbol you look up (for example, "VOO") to a small relay we operate on Cloudflare, which forwards it to Finnhub (finnhub.io), our market-data provider. Like any internet request, the one your phone makes carries your device's IP address, which reaches Cloudflare; Finnhub sees the relay's requests rather than your phone's. The relay holds our API key, keeps no logs of user data, and stores nothing about anyone. The request does not include your name, an account identifier, your holdings, your savings balance, your unlock history, or any other personal data. We do not have accounts, so there is nothing to attach. Finnhub returns a delayed price and, when available, the company name, under its own privacy policy at <a href="https://finnhub.io/privacy">finnhub.io/privacy</a>. Prices in Squirrel are delayed and provided for information only; Squirrel does not execute trades or move money.</p>
 
     <h3>What we do not do</h3>
     <p>We do not use analytics or crash-reporting SDKs. We do not use advertising or any third-party tracking. We do not use App Tracking Transparency because we do not track you across apps or websites. We do not connect to any bank or brokerage, we never see your financial accounts, and no real money moves through Squirrel. The "invest" feature records amounts you choose to set aside and, if you ask, hands you off to your own brokerage's app or website. The actual investing happens there, outside Squirrel.</p>
