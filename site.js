@@ -1,0 +1,110 @@
+// App Store metadata uses this legacy fragment. The footer link also works
+// as an ordinary policy destination with scripting disabled.
+function openLegacyPrivacyLink() {
+  if (location.hash === '#privacy') location.replace(new URL('privacy.html', location.href));
+}
+openLegacyPrivacyLink();
+window.addEventListener('hashchange', openLegacyPrivacyLink);
+
+const menu = document.querySelector('.mobile-nav');
+const header = document.querySelector('.masthead');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// Keep native details/summary behavior as the fallback. During a closing
+// animation the panel remains painted, but its links no longer receive focus.
+function disclosure(details, panel, isMenu = false) {
+  const summary = details.querySelector('summary');
+  let animation;
+  let expanded = details.open;
+
+  function setOpen(open, animate) {
+    const height = details.open ? panel.getBoundingClientRect().height : 0;
+    animation?.cancel();
+    expanded = open;
+    panel.inert = !open;
+    summary.setAttribute('aria-expanded', String(open));
+    if (!animate || reducedMotion.matches || typeof panel.animate !== 'function') {
+      details.open = open;
+      return;
+    }
+    details.open = true;
+    const end = open ? panel.scrollHeight : 0;
+    animation = panel.animate([{height: height + 'px'}, {height: end + 'px'}], {
+      duration: isMenu ? (open ? 235 : 175) : 185,
+      easing: 'cubic-bezier(.32,.72,0,1)', fill: 'both'
+    });
+    animation.onfinish = () => {
+      details.open = open;
+      animation.cancel();
+      animation = undefined;
+    };
+  }
+
+  summary.addEventListener('click', event => {
+    event.preventDefault();
+    setOpen(!expanded, event.detail !== 0);
+  });
+  return (restoreFocus = false, animate = true) => {
+    if (!expanded && !details.open) return;
+    setOpen(false, animate);
+    if (restoreFocus) summary.focus({preventScroll: true});
+  };
+}
+
+const closeMenu = disclosure(menu, menu.querySelector('nav'), true);
+for (const question of document.querySelectorAll('.questions details')) {
+  disclosure(question, question.querySelector('.answer'));
+}
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  closeMenu(false, false);
+  if (link.hash && link.origin === location.origin) {
+    document.getElementById(link.hash.slice(1))?.focus({preventScroll: true});
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) closeMenu(true, false);
+});
+document.addEventListener('pointerdown', event => {
+  if (menu.open && !header.contains(event.target)) closeMenu();
+});
+menu.addEventListener('focusout', event => {
+  if (event.relatedTarget && !menu.contains(event.relatedTarget)) closeMenu(false, false);
+});
+matchMedia('(min-width: 721px)').addEventListener('change', () => closeMenu(false, false));
+
+function updateHeader() { header.classList.toggle('scrolled', window.scrollY > 32); }
+header.classList.add('pinned');
+updateHeader();
+window.addEventListener('scroll', updateHeader, {passive: true});
+
+if ('IntersectionObserver' in window) {
+  const stage = document.querySelector('.tour-device');
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    for (const screen of stage.querySelectorAll('img')) {
+      screen.loading = 'eager';
+      screen.decode().catch(() => {});
+    }
+  }, {rootMargin: '400px'});
+  observer.observe(stage);
+
+  // The heading and chart enter separately on narrow screens.
+  if (!reducedMotion.matches) {
+    const entrance = new IntersectionObserver((entries, watcher) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.remove('before-entry');
+        watcher.unobserve(entry.target);
+      }
+    }, {rootMargin: '0px 0px -5% 0px'});
+    for (const part of document.querySelectorAll('.tour-art, .portfolio-copy h2, .portfolio-art img')) {
+      if (part.getBoundingClientRect().top >= document.documentElement.clientHeight) {
+        part.classList.add('before-entry');
+        entrance.observe(part);
+      }
+    }
+  }
+}

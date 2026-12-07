@@ -1,121 +1,155 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squirrel, privacy policy and support</title>
-<meta name="description" content="Privacy policy and support for Squirrel, the iOS app that turns screen time into savings.">
-<style>
-  :root {
-    --paper: #faf6f0;
-    --ink: #1c1c1a;
-    --ink-secondary: #5c5a55;
-    --teal: #0d5c56;
-    --teal-dark: #0a4741;
-    --hairline: #e6e0d6;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.65;
-    font-size: 17px;
-  }
-  main { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
-  header {
-    background: var(--teal);
-    color: #fff;
-    padding: 3rem 1.25rem 2.5rem;
-    text-align: center;
-  }
-  header h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
-  header p { margin-top: 0.5rem; color: rgba(255, 255, 255, 0.85); }
-  nav { margin-top: 1.25rem; }
-  nav a {
-    color: #fff;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    border-radius: 999px;
-    padding: 0.4rem 1.1rem;
-    margin: 0 0.3rem;
-    font-size: 0.95rem;
-    display: inline-block;
-  }
-  nav a:hover { background: var(--teal-dark); border-color: var(--teal-dark); }
-  section { padding-top: 3rem; }
-  h2 {
-    font-size: 1.5rem;
-    color: var(--teal);
-    border-bottom: 2px solid var(--hairline);
-    padding-bottom: 0.5rem;
-    margin-bottom: 1.25rem;
-  }
-  h3 { font-size: 1.05rem; margin: 1.5rem 0 0.4rem; }
-  p { margin-bottom: 0.9rem; }
-  .updated { color: var(--ink-secondary); font-size: 0.9rem; margin-bottom: 1.5rem; }
-  a { color: var(--teal); }
-  footer {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 2rem 1.25rem 3rem;
-    color: var(--ink-secondary);
-    font-size: 0.85rem;
-    border-top: 1px solid var(--hairline);
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1d1e">
+  <title>Squirrel for iPhone · Scroll less. Invest the rest.</title>
+  <meta name="description" content="Squirrel 2.0 is coming soon. See how app protection, Quick Access and investment recording work. Download the current iPhone app on the App Store.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Squirrel · Scroll less. Invest the rest.">
+  <meta property="og:description" content="A look at the upcoming Squirrel 2.0 for iPhone. Block distracting apps and set money aside when you choose to unlock.">
+  <meta property="og:url" content="https://brian-hall-dev.github.io/squirrel-site/">
+  <meta property="og:image" content="https://brian-hall-dev.github.io/squirrel-site/assets/social.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Squirrel on a mountain terrace at dusk">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/Figtree-SemiBold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
 </head>
 <body>
-<header>
-  <h1>Squirrel</h1>
-  <p>Turn screen time into savings.</p>
-  <nav>
-    <a href="#privacy">Privacy policy</a>
-    <a href="#support">Support</a>
-  </nav>
-</header>
-<main>
-  <section id="privacy">
-    <h2>Privacy policy</h2>
-    <p class="updated">Last updated: August 19, 2026</p>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead" id="top">
+    <div class="wrap nav-inner">
+      <a class="home-link" href="./" aria-label="Squirrel home"><img class="brand" src="assets/lockup-dark.svg" alt="Squirrel" width="146" height="34"></a>
+      <nav class="desktop-nav" aria-label="Main">
+        <a href="#how-it-works">How it works</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#support">Support</a>
+        <a class="nav-download" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355">Get Squirrel</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary><span class="when-closed">Menu</span><span class="when-open">Close</span><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Mobile">
+          <div class="menu-links">
+            <a href="#how-it-works">How it works</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#support">Support</a>
+            <a class="menu-download" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355">Get Squirrel</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="hero-title">
+      <picture class="landscape">
+        <source media="(max-width: 720px)" srcset="assets/terrace-portrait.webp">
+        <img src="assets/architecture-1600.webp" srcset="assets/architecture-800.webp 800w, assets/architecture-1600.webp 1600w, assets/architecture-2400.webp 2400w" sizes="100vw" width="1600" height="687" alt="" fetchpriority="high">
+      </picture>
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span class="line"><span>Scroll less.</span></span> <span class="line"><span>Invest the rest.</span></span></h1>
+          <p class="hero-deck">Block distracting apps. Set money aside when you choose to unlock.</p>
+          <p class="release-note">2.0 is coming soon. Get the current app.</p>
+          <a class="store-link hero-action" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355" aria-label="Download the current version of Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+        </div>
+        <div class="hero-product"><img class="hero-phone" src="assets/home-800.webp" srcset="assets/home-480.webp 480w, assets/home-800.webp 800w" sizes="(max-width: 720px) 230px, 330px" alt="Squirrel Home showing protected apps, money set aside, and a sample Portfolio estimate." width="480" height="990" fetchpriority="high"></div>
+      </div>
+    </section>
 
-    <h3>The short version</h3>
-    <p>Squirrel keeps your data on your device. We have no servers, no accounts, and no analytics. We do not track you, and we do not sell, rent, or share your information. The only time Squirrel talks to the internet is to look up stock prices and company names, described below.</p>
+    <section class="tour" id="how-it-works" aria-labelledby="tour-title" tabindex="-1">
+      <h2 id="tour-title" class="sr-only">How Squirrel works</h2>
+      <div class="tour-spread wrap">
+        <div class="tour-editorial">
+          <fieldset class="tour-picker">
+            <legend class="sr-only">Explore the three ways to use Squirrel</legend>
+            <label><input type="radio" name="tour" value="unlock" aria-controls="story-unlock" checked><span id="choice-unlock">Timed unlock</span></label>
+            <label><input type="radio" name="tour" value="quick" aria-controls="story-quick"><span id="choice-quick">Quick Access</span></label>
+            <label><input type="radio" name="tour" value="invest" aria-controls="story-invest"><span id="choice-invest">Record<span class="sr-only"> an investment</span></span></label>
+          </fieldset>
+          <div class="tour-stories">
+            <div id="story-unlock" class="story unlock"><h3>Make opening an app a decision.</h3><p>Protect the apps that pull you in. Choose how long to open one and what you’ll set aside.</p></div>
+            <div id="story-quick" class="story quick"><h3>Sometimes you just need a minute.</h3><p>Reply to a friend or check a message without setting money aside. You choose the daily allowance.</p></div>
+            <div id="story-invest" class="story invest"><h3>Invest on your own terms.</h3><p>Use your own brokerage. Record the full balance in Squirrel, split it if you like, and enter the shares you bought.</p></div>
+          </div>
+        </div>
+        <div class="tour-art">
+          <div class="tour-device">
+            <img class="chassis" src="assets/unlock-800.webp" srcset="assets/unlock-480.webp 480w, assets/unlock-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="" loading="lazy">
+            <div class="display">
+              <img class="screen unlock" src="assets/unlock-800.webp" srcset="assets/unlock-480.webp 480w, assets/unlock-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="A ten-minute Instagram visit with five dollars set aside." loading="lazy">
+              <img class="screen quick" src="assets/quick-800.webp" srcset="assets/quick-480.webp 480w, assets/quick-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Quick Access showing one minute and 58 seconds remaining and two visits left today." loading="lazy">
+              <img class="screen invest" src="assets/invest-800.webp" srcset="assets/invest-480.webp 480w, assets/invest-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Review of a sample $39 investment, with $19.50 each in VOO and AAPL, fractional shares entered for both, and $0 remaining." loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <h3>What we collect</h3>
-    <p>Nothing that identifies you. Squirrel has no user accounts and no login. Everything you enter, including the apps you block, your unlock history, your session prices, and your personal savings ledger, is stored only on your device. We never receive it, because we have no server to receive it.</p>
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title" tabindex="-1">
+      <div class="portfolio-poster">
+        <div class="wrap portfolio-layout">
+          <div class="portfolio-copy">
+            <p class="portfolio-name">Squirrel Portfolio</p>
+            <h2 id="portfolio-title">Small habits.<br><span>Bigger things.</span></h2>
+            <p>See what you’ve invested and follow eligible holdings over time with estimates from completed minutes of regular trading.</p>
+          </div>
+          <div class="portfolio-art"><img src="assets/portfolio-800.webp" srcset="assets/portfolio-480.webp 480w, assets/portfolio-800.webp 800w" sizes="(max-width: 720px) 270px, 420px" width="480" height="990" alt="Portfolio showing an illustrative estimate of $333.66 and a month of saved observations." loading="lazy"></div>
+        </div>
+      </div>
+      <div class="membership wrap">
+        <div class="membership-intro">
+          <h3>Optional Portfolio membership</h3>
+          <p>App protection, Quick Access, investment recording, and History are free.</p>
+        </div>
+        <dl class="plans">
+          <div><dt>Annual</dt><dd>$8.99 <span>/ year</span></dd></div>
+          <div><dt>Lifetime</dt><dd>$19.99 <span>once</span></dd></div>
+        </dl>
+        <p class="price-note">US prices. Annual renews automatically. Prices vary by region.</p>
+        <p class="sample-note">Portfolio figures use sample prices.</p>
+      </div>
+    </section>
 
-    <h3>The one network request we make</h3>
-    <p>To show current stock prices and company names, Squirrel sends the ticker symbol you look up (for example, "VOO") to a small relay we operate on Cloudflare, which forwards it to Finnhub (finnhub.io), our market-data provider. Like any internet request, the one your phone makes carries your device's IP address, which reaches Cloudflare; Finnhub sees the relay's requests rather than your phone's. The relay holds our API key, keeps no logs of user data, and stores nothing about anyone. The request does not include your name, an account identifier, your holdings, your savings balance, your unlock history, or any other personal data. We do not have accounts, so there is nothing to attach. Finnhub returns a delayed price and, when available, the company name, under its own privacy policy at <a href="https://finnhub.io/privacy">finnhub.io/privacy</a>. Prices in Squirrel are delayed and provided for information only; Squirrel does not execute trades or move money.</p>
+    <section class="founder" aria-labelledby="founder-title">
+      <div class="letter">
+        <h2 id="founder-title">I never wanted<br>to delete them.</h2>
+        <p>I love the good parts of social media. Sending memes to friends, looking back on old memories, staying in touch with people I care about.</p>
+        <p>I just didn’t love how often I opened Instagram without even thinking about it.</p>
+        <p>I built Squirrel because I wanted a better relationship with my phone. I wanted to keep the parts I love.</p>
+        <p class="byline"><strong>Brian</strong><span>Founder of Squirrel</span></p>
+      </div>
+    </section>
 
-    <h3>What we do not do</h3>
-    <p>We do not use analytics or crash-reporting SDKs. We do not use advertising or any third-party tracking. We do not use App Tracking Transparency because we do not track you across apps or websites. We do not connect to any bank or brokerage, we never see your financial accounts, and no real money moves through Squirrel. The "invest" feature records amounts you choose to set aside and, if you ask, hands you off to your own brokerage's app or website. The actual investing happens there, outside Squirrel.</p>
+    <section class="support" id="support" aria-labelledby="support-title" tabindex="-1">
+      <div class="wrap help-grid">
+        <div class="support-heading"><h2 id="support-title">A few answers.</h2><p><a href="support.html">Help with your record</a></p><a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a></div>
+        <div class="questions">
+          <details><summary>Does Squirrel pay me money?</summary><div class="answer"><p>No. The amount you record is your own money. You decide when to set it aside and what to do with it.</p></div></details>
+          <details><summary>Am I charged when I unlock an app?</summary><div class="answer"><p>No. Unlocking is free. A timed session records a commitment to yourself. Squirrel never collects or transfers that money.</p></div></details>
+          <details><summary>How do I invest what I’ve set aside?</summary><div class="answer"><p>After investing through your brokerage, choose Invest on Home in 2.0 to record your full set-aside balance. You can split it across destinations. Enter the shares you acquired for each stock or ETF, including fractions. Cash needs only a dollar amount.</p></div></details>
+          <details><summary>What is Quick Access?</summary><div class="answer"><p>In 2.0, turn on Quick Access in Settings for short visits without setting money aside. Choose two or five minutes per visit and a daily allowance shared across your protected apps.</p></div></details>
+          <details><summary>What’s included for free?</summary><div class="answer"><p>App protection, timed unlocks, Quick Access, investment recording, and your activity history.</p></div></details>
+          <details><summary>What does Portfolio membership include?</summary><div class="answer"><p>In 2.0, Portfolio estimates value and gains for supported holdings when a price and a usable share estimate are available. A partial total covers only valued holdings. Chart points are saved on this iPhone, and recorded costs stay in History.</p></div></details>
+          <details><summary>Can I restore my purchase?</summary><div class="answer"><p>Yes. If membership shows Free, use the Apple Account that made the purchase. Open Portfolio membership in Settings and choose Restore purchases.</p></div></details>
+        </div>
+      </div>
+    </section>
 
-    <h3>Data retention and deletion</h3>
-    <p>Because your data lives only on your device, you control it. Deleting the app removes all of it. Inside the app, "Reset all data" erases your ledger, history, and settings. There is no copy anywhere else for us to delete, because we never had one.</p>
-
-    <h3>Notifications</h3>
-    <p>Squirrel can send a local weekly reminder, scheduled on your device by iOS; no notification content is sent to or through any server of ours.</p>
-
-    <h3>Children</h3>
-    <p>Squirrel is not directed at children and collects no personal information from anyone.</p>
-
-    <h3>Changes</h3>
-    <p>If this policy changes, we will update this page and the date above.</p>
-
-    <h3>Contact</h3>
-    <p>Questions about privacy: <a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a>.</p>
-  </section>
-
-  <section id="support">
-    <h2>Support</h2>
-    <p>Squirrel blocks the apps you choose and asks you to set money aside for your future self before opening one. If something is not working, or you have a question or a suggestion, get in touch and a real person will reply.</p>
-    <p>Email: <a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a></p>
-    <p>When reporting a problem, it helps to include your iPhone model, your iOS version, and what you were doing when the problem appeared.</p>
-  </section>
-</main>
-<footer>
-  <p>Squirrel keeps your data on your device. This site sets no cookies and uses no analytics.</p>
-</footer>
+    <section class="closing" aria-labelledby="download-title">
+      <div class="wrap closing-inner">
+        <div><h2 id="download-title">Get Squirrel<br>for iPhone.</h2><a class="store-link" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355" aria-label="Download the current version of Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a><p class="release-note">Get the current release. Squirrel 2.0 is coming soon.</p></div>
+        <img class="closing-curl" src="assets/curl-charcoal.svg" width="937" height="1064" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Brian Hall</p><nav aria-label="Footer"><a id="privacy" href="privacy.html">Privacy Policy</a><a href="#support">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></nav></div>
+  </footer>
 </body>
 </html>
