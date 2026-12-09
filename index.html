@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1b1d1e">
   <title>Squirrel for iPhone · Scroll less. Invest the rest.</title>
-  <meta name="description" content="Squirrel 2.0 is coming soon. See how app protection, Quick Access and investment recording work. Download the current iPhone app on the App Store.">
+  <meta name="description" content="Protect distracting apps on iPhone. Choose a timed unlock, make a personal commitment and record investments you make through your own brokerage.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Squirrel · Scroll less. Invest the rest.">
-  <meta property="og:description" content="A look at the upcoming Squirrel 2.0 for iPhone. Block distracting apps and set money aside when you choose to unlock.">
-  <meta property="og:url" content="https://brian-hall-dev.github.io/squirrel-site/">
-  <meta property="og:image" content="https://brian-hall-dev.github.io/squirrel-site/assets/social.jpg">
+  <meta property="og:description" content="Choose when to unlock distracting apps. See how personal commitments, Quick Access and independent investment recording work.">
+  <meta property="og:url" content="https://withsquirrel.app/">
+  <meta property="og:image" content="https://withsquirrel.app/assets/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Squirrel on a mountain terrace at dusk">
@@ -18,7 +18,9 @@
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/Figtree-SemiBold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="canonical" href="https://withsquirrel.app/">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guides.css">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -29,8 +31,9 @@
       <nav class="desktop-nav" aria-label="Main">
         <a href="#how-it-works">How it works</a>
         <a href="#portfolio">Portfolio</a>
+        <a href="guides/">Guides</a>
         <a href="#support">Support</a>
-        <a class="nav-download" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355">Get Squirrel</a>
+        <a class="nav-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
       </nav>
       <details class="mobile-nav">
         <summary><span class="when-closed">Menu</span><span class="when-open">Close</span><span class="menu-icon" aria-hidden="true"></span></summary>
@@ -38,14 +41,15 @@
           <div class="menu-links">
             <a href="#how-it-works">How it works</a>
             <a href="#portfolio">Portfolio</a>
-            <a href="#support">Support</a>
-            <a class="menu-download" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355">Get Squirrel</a>
+            <a href="guides/">Guides</a>
+        <a href="#support">Support</a>
+            <a class="menu-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
           </div>
         </nav>
       </details>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="opening" aria-labelledby="hero-title">
       <picture class="landscape">
         <source media="(max-width: 720px)" srcset="assets/terrace-portrait.webp">
@@ -54,9 +58,9 @@
       <div class="hero wrap">
         <div class="hero-copy">
           <h1 id="hero-title"><span class="line"><span>Scroll less.</span></span> <span class="line"><span>Invest the rest.</span></span></h1>
-          <p class="hero-deck">Block distracting apps. Set money aside when you choose to unlock.</p>
-          <p class="release-note">2.0 is coming soon. Get the current app.</p>
-          <a class="store-link hero-action" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355" aria-label="Download the current version of Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+          <p class="hero-deck">Block distracting apps. Choose a little time and an amount to set aside.</p>
+          <p class="release-note">Squirrel 2.0 is available for iPhone</p>
+          <a class="store-link hero-action" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8" aria-label="Download Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
         </div>
         <div class="hero-product"><img class="hero-phone" src="assets/home-800.webp" srcset="assets/home-480.webp 480w, assets/home-800.webp 800w" sizes="(max-width: 720px) 230px, 330px" alt="Squirrel Home showing protected apps, money set aside, and a sample Portfolio estimate." width="480" height="990" fetchpriority="high"></div>
       </div>
@@ -73,18 +77,17 @@
             <label><input type="radio" name="tour" value="invest" aria-controls="story-invest"><span id="choice-invest">Record<span class="sr-only"> an investment</span></span></label>
           </fieldset>
           <div class="tour-stories">
-            <div id="story-unlock" class="story unlock"><h3>Make opening an app a decision.</h3><p>Protect the apps that pull you in. Choose how long to open one and what you’ll set aside.</p></div>
-            <div id="story-quick" class="story quick"><h3>Sometimes you just need a minute.</h3><p>Reply to a friend or check a message without setting money aside. You choose the daily allowance.</p></div>
-            <div id="story-invest" class="story invest"><h3>Invest on your own terms.</h3><p>Use your own brokerage. Record the full balance in Squirrel, split it if you like, and enter the shares you bought.</p></div>
+            <div id="story-unlock" class="story unlock"><h3>Make opening an app a decision.</h3><p>Choose how long to open a protected app. Confirming this ten-minute unlock adds $2 to the $4.35 already set aside. Unlocking is free.</p><a class="tour-guide" href="guides/block-apps-without-deleting/">How to block an iPhone app without deleting it</a></div>
+            <div id="story-quick" class="story quick"><h3>Sometimes you just need a minute.</h3><p>On Home, tap Settings to turn on Quick Access. Choose two or five minutes for a quick reply and set a daily allowance across your protected apps.</p></div>
+            <div id="story-invest" class="story invest"><h3>Invest on your own terms.</h3><p>Invest through your own brokerage, then record it in Squirrel. Here, recording $2 of the $6.35 available would leave $4.35 to invest.</p></div>
           </div>
         </div>
         <div class="tour-art">
           <div class="tour-device">
-            <img class="chassis" src="assets/unlock-800.webp" srcset="assets/unlock-480.webp 480w, assets/unlock-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="" loading="lazy">
             <div class="display">
-              <img class="screen unlock" src="assets/unlock-800.webp" srcset="assets/unlock-480.webp 480w, assets/unlock-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="A ten-minute Instagram visit with five dollars set aside." loading="lazy">
-              <img class="screen quick" src="assets/quick-800.webp" srcset="assets/quick-480.webp 480w, assets/quick-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Quick Access showing one minute and 58 seconds remaining and two visits left today." loading="lazy">
-              <img class="screen invest" src="assets/invest-800.webp" srcset="assets/invest-480.webp 480w, assets/invest-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Review of a sample $39 investment, with $19.50 each in VOO and AAPL, fractional shares entered for both, and $0 remaining." loading="lazy">
+              <img class="screen unlock" src="assets/unlock-800.webp" srcset="assets/unlock-480.webp 480w, assets/unlock-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Instagram’s ten-minute unlock is selected with a $2 commitment." loading="lazy">
+              <img class="screen invest" src="assets/record-800.webp" srcset="assets/record-480.webp 480w, assets/record-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Record investment shows a $2.00 amount and $4.35 left from the $6.35 balance." loading="lazy">
+              <img class="screen quick" src="assets/quick-800.webp" srcset="assets/quick-480.webp 480w, assets/quick-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Quick Access settings show the visit length and shared daily visit allowance." loading="lazy">
             </div>
           </div>
         </div>
@@ -97,9 +100,12 @@
           <div class="portfolio-copy">
             <p class="portfolio-name">Squirrel Portfolio</p>
             <h2 id="portfolio-title">Small habits.<br><span>Bigger things.</span></h2>
-            <p>See what you’ve invested and follow eligible holdings over time with estimates from completed minutes of regular trading.</p>
+            <p>See what your supported holdings are worth now and what you held at earlier market closes. Adding an investment can raise your total even when prices stay the same.</p>
           </div>
-          <div class="portfolio-art"><img src="assets/portfolio-800.webp" srcset="assets/portfolio-480.webp 480w, assets/portfolio-800.webp 800w" sizes="(max-width: 720px) 270px, 420px" width="480" height="990" alt="Portfolio showing an illustrative estimate of $333.66 and a month of saved observations." loading="lazy"></div>
+          <figure class="portfolio-art">
+            <img src="assets/portfolio-card.webp" width="1200" height="678" alt="Portfolio estimate of $1,139.34 on December 8, 2026, with a chart of account value over time." loading="lazy">
+            <figcaption class="sample-note">The example Portfolio uses simulated holdings and prices.</figcaption>
+          </figure>
         </div>
       </div>
       <div class="membership wrap">
@@ -112,7 +118,6 @@
           <div><dt>Lifetime</dt><dd>$19.99 <span>once</span></dd></div>
         </dl>
         <p class="price-note">US prices. Annual renews automatically. Prices vary by region.</p>
-        <p class="sample-note">Portfolio figures use sample prices.</p>
       </div>
     </section>
 
@@ -128,14 +133,14 @@
 
     <section class="support" id="support" aria-labelledby="support-title" tabindex="-1">
       <div class="wrap help-grid">
-        <div class="support-heading"><h2 id="support-title">A few answers.</h2><p><a href="support.html">Help with your record</a></p><a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a></div>
+        <div class="support-heading"><h2 id="support-title">A few answers.</h2><p><a href="support.html">Help with your record</a></p><a data-support-email href="mailto:support@withsquirrel.app">Email Squirrel support</a></div>
         <div class="questions">
           <details><summary>Does Squirrel pay me money?</summary><div class="answer"><p>No. The amount you record is your own money. You decide when to set it aside and what to do with it.</p></div></details>
           <details><summary>Am I charged when I unlock an app?</summary><div class="answer"><p>No. Unlocking is free. A timed session records a commitment to yourself. Squirrel never collects or transfers that money.</p></div></details>
-          <details><summary>How do I invest what I’ve set aside?</summary><div class="answer"><p>After investing through your brokerage, choose Invest on Home in 2.0 to record your full set-aside balance. You can split it across destinations. Enter the shares you acquired for each stock or ETF, including fractions. Cash needs only a dollar amount.</p></div></details>
-          <details><summary>What is Quick Access?</summary><div class="answer"><p>In 2.0, turn on Quick Access in Settings for short visits without setting money aside. Choose two or five minutes per visit and a daily allowance shared across your protected apps.</p></div></details>
+          <details><summary>How do I invest what I’ve set aside?</summary><div class="answer"><p>After investing independently, tap Invest on Home. When partial recording is enabled, you can record some or all of your eligible new commitments. Earlier commitments keep their full-balance option. A single recording can be split among destinations. <a href="support.html#recording">How to enter amounts and shares</a>.</p></div></details>
+          <details><summary>What is Quick Access?</summary><div class="answer"><p>Turn on Quick Access in Settings for short visits without setting money aside. Choose two or five minutes per visit and a daily allowance shared across your protected apps.</p></div></details>
           <details><summary>What’s included for free?</summary><div class="answer"><p>App protection, timed unlocks, Quick Access, investment recording, and your activity history.</p></div></details>
-          <details><summary>What does Portfolio membership include?</summary><div class="answer"><p>In 2.0, Portfolio estimates value and gains for supported holdings when a price and a usable share estimate are available. A partial total covers only valued holdings. Chart points are saved on this iPhone, and recorded costs stay in History.</p></div></details>
+          <details><summary>What does Portfolio membership include?</summary><div class="answer"><p>Portfolio estimates supported holdings with usable shares and available prices. A partial value covers only the holdings it can price. Earlier estimates use what you held at each close. <a href="support.html#estimates">How Portfolio values your holdings</a>.</p></div></details>
           <details><summary>Can I restore my purchase?</summary><div class="answer"><p>Yes. If membership shows Free, use the Apple Account that made the purchase. Open Portfolio membership in Settings and choose Restore purchases.</p></div></details>
         </div>
       </div>
@@ -143,13 +148,14 @@
 
     <section class="closing" aria-labelledby="download-title">
       <div class="wrap closing-inner">
-        <div><h2 id="download-title">Get Squirrel<br>for iPhone.</h2><a class="store-link" href="https://apps.apple.com/us/app/squirrel-screen-time-savings/id6803664355" aria-label="Download the current version of Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a><p class="release-note">Get the current release. Squirrel 2.0 is coming soon.</p></div>
+        <div><h2 id="download-title">Get Squirrel<br>for iPhone.</h2><a class="store-link" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8" aria-label="Download Squirrel on the App Store"><img src="assets/app-store.svg" alt="Download on the App Store" width="144" height="48"></a><a class="film-link" href="assets/squirrel-film.mp4">Watch the launch film</a></div>
         <img class="closing-curl" src="assets/curl-charcoal.svg" width="937" height="1064" alt="" loading="lazy">
       </div>
     </section>
   </main>
   <footer class="footer">
-    <div class="wrap footer-inner"><p>© 2026 Brian Hall</p><nav aria-label="Footer"><a id="privacy" href="privacy.html">Privacy Policy</a><a href="#support">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></nav></div>
+    <div class="wrap footer-inner"><p>© 2026 Brian Hall</p><nav aria-label="Footer"><a id="privacy" href="privacy.html">Privacy Policy</a><a href="guides/">Guides</a>
+        <a href="#support">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></nav></div>
   </footer>
 </body>
 </html>

@@ -8,39 +8,68 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://withsquirrel.app/support.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Help with your record · Squirrel">
+  <meta property="og:description" content="Help with pending entries, iCloud sync, restoring Portfolio membership and contacting Squirrel support.">
+  <meta property="og:url" content="https://withsquirrel.app/support.html">
+  <meta property="og:image" content="https://withsquirrel.app/assets/social.jpg">
+  <meta property="og:image:alt" content="Squirrel’s mountain terrace at dusk">
+  <link rel="stylesheet" href="guides.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="legal-page">
+<body class="legal-page inside">
   <a class="skip" href="#main">Skip to support</a>
-  <header class="legal-nav wrap">
-    <a href="./" aria-label="Squirrel home"><img class="brand" src="assets/lockup-light.svg" width="140" height="32" alt="Squirrel"></a>
-    <a href="./#support">Support</a>
+  <header class="masthead" id="top">
+    <div class="wrap nav-inner">
+      <a class="home-link" href="./" aria-label="Squirrel home"><img class="brand" src="assets/lockup-dark.svg" alt="Squirrel" width="146" height="34"></a>
+      <nav class="desktop-nav" aria-label="Main">
+        <a href="./#how-it-works">How it works</a>
+        <a href="./#portfolio">Portfolio</a>
+        <a href="guides/">Guides</a>
+        <a href="./#support">Support</a>
+        <a class="nav-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary><span class="when-closed">Menu</span><span class="when-open">Close</span><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Mobile">
+          <div class="menu-links">
+            <a href="./#how-it-works">How it works</a>
+            <a href="./#portfolio">Portfolio</a>
+            <a href="guides/">Guides</a>
+        <a href="./#support">Support</a>
+            <a class="menu-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </header>
-  <main id="main" class="legal-content">
+  <main id="main" tabindex="-1" class="legal-content">
     <h1>Help with your record</h1>
     <p>If an entry looks wrong or hasn’t appeared yet, keep Squirrel installed on the iPhone where you made it while you check.</p>
 
     <section aria-labelledby="recording">
       <h2 id="recording">Recording in Squirrel 2.0</h2>
-      <p>Version 2.0 is coming soon. After you invest independently, choose Invest on Home to record the full amount left to invest. You can put it in one destination or split it among stocks, ETFs and Cash.</p>
-      <p>Enter the dollars allocated to each destination and the shares acquired for every stock or ETF, including fractions. Use today’s share units. Cash needs only a dollar amount. Squirrel uses the recorded cost per share to estimate your shares later.</p>
+      <p>After investing through your brokerage, choose Invest on Home. Earlier commitments keep their full-balance recording option. If you opt in and your iCloud account is eligible for partial recording, you can enter some or all of your new commitments. Either kind of recording can be split across destinations.</p>
+      <p>Enter the dollars for each destination. For a stock or ETF, enter the shares you bought, including fractions, or check and confirm the dated suggestion when offered. If you choose Use amount only where available, the cost stays in History and that purchase is excluded from the valued amount. Cash needs only a dollar amount.</p>
     </section>
 
     <section aria-labelledby="pending">
       <h2 id="pending">Did my investment record?</h2>
       <p>On the iPhone where you recorded the investment, check History for the receipt and Home for the amount left to invest.</p>
-      <p>If the result is unclear, keep that installation and iCloud account in place. Contact Brian before recording the same amount again or resetting the app.</p>
+      <p>If the result is unclear, keep that installation and iCloud account in place. Contact Squirrel support before recording the same amount again or resetting the app.</p>
     </section>
 
     <section aria-labelledby="icloud">
       <h2 id="icloud">History on another iPhone</h2>
       <p>Check that the new iPhone uses the same Apple Account for iCloud and that iCloud is available. Previously synced history can take time to appear. A different iCloud account has its own private record.</p>
-      <p>Previously synced financial entries and older chart observations may return. In 2.0, new Portfolio chart points stay on the iPhone that observed them and can be lost on reinstall. If the financial records differ, keep both installations and contact Brian before making a correction.</p>
+      <p>Previously synced financial entries and older chart observations may return. Version 2.0 keeps its calculated chart cache locally. After a reinstall, some earlier values may be rebuilt from eligible holdings and available closing prices. Gaps can remain. If the financial records differ, keep both installations and contact Squirrel support before making a correction.</p>
     </section>
 
     <section aria-labelledby="estimates">
       <h2 id="estimates">Why is only part of my Portfolio valued?</h2>
-      <p>In 2.0 you can record any of the 57 stocks and ETFs in the catalogue, as well as Cash. Portfolio can price a smaller set of supported securities. Each holding also needs a usable share estimate and a price from a completed minute of regular trading.</p>
-      <p>If prices are pending, leave Portfolio open while they arrive. After the market closes, check the date on the last estimate. A partial value covers the holdings with estimates. You can still see the recorded cost of the others. The chart shows observations saved on this iPhone and can have gaps.</p>
+      <p>You can record a stock or ETF from the catalogue even if Portfolio cannot price it. To estimate a security, Squirrel needs a supported listing, a usable share quantity and an eligible price. Amount-only purchases keep their recorded cost.</p>
+      <p>The latest estimate uses your current holdings and available prices from completed minutes of regular trading. Earlier dates use the holdings you owned at each close. A partial value includes only positions with estimates. Missing prices, missing shares or gaps in coverage can leave dates blank. Check the value label and date before comparing two points.</p>
     </section>
 
     <section aria-labelledby="membership">
@@ -49,15 +78,14 @@
     </section>
 
     <section aria-labelledby="contact">
-      <h2 id="contact">Contact Brian</h2>
-      <p>Email <a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a> with your Squirrel version, iOS version, the status you see and whether you still have the original iPhone. A short description is enough. Please leave out your Apple password, account numbers and financial exports.</p>
+      <h2 id="contact">Contact Squirrel support</h2>
+      <p>Email <a data-support-email="address" href="mailto:support@withsquirrel.app">support@withsquirrel.app</a> with your Squirrel version, iOS version, the status you see and whether you still have the original iPhone. A short description is enough. Please leave out your Apple password, account numbers and financial exports.</p>
       <p>For help understanding which copies may remain after deletion, see the <a href="privacy.html#recovery">privacy policy</a>.</p>
     </section>
   </main>
-  <footer class="legal-footer wrap">
-    <a href="./">Squirrel home</a>
-    <a href="./#support">Support</a>
-    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Brian Hall</p><nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="guides/">Guides</a>
+        <a href="./#support">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></nav></div>
   </footer>
 </body>
 </html>

@@ -116,7 +116,7 @@ h1 { font-size: clamp(4.6rem, 6.75vw, 6.45rem); font-weight: 600; line-height: 1
   background: var(--citrus); border-radius: 50% 50% 0 0 / 52% 52% 0 0;
   transform-origin: center bottom;
 }
-.tour-device { position: relative; width: clamp(14.2rem, 20.5vw, 17.7rem); isolation: isolate; }
+.tour-device { position: relative; aspect-ratio: 480 / 990; width: clamp(14.2rem, 20.5vw, 17.7rem); isolation: isolate; }
 .tour-device img { width: 100%; height: auto; }
 .display { position: absolute; inset: 0; mask: url("assets/display-mask.svg") center / 100% 100% no-repeat; }
 .screen { position: absolute; inset: 0; visibility: hidden; }
@@ -146,23 +146,23 @@ h1 { font-size: clamp(4.6rem, 6.75vw, 6.45rem); font-weight: 600; line-height: 1
 .tour:has([value="quick"]:checked) .quick,
 .tour:has([value="invest"]:checked) .invest { visibility: visible; z-index: 1; }
 
-/* A cropped Portfolio on the same graphite field as its native chart. */
-.portfolio { --portfolio-device: clamp(19rem, 29vw, 27.4rem); background: var(--ink); color: var(--paper); }
+/* The native value card used in the launch film. */
+.portfolio { background: var(--ink); color: var(--paper); }
 .portfolio-poster { position: relative; isolation: isolate; overflow: hidden; }
 .portfolio-poster::before {
   content: ""; position: absolute; z-index: -1; right: max(-6%, calc(50% - 53rem)); top: -30%;
   width: min(66vw, 66rem); aspect-ratio: 937 / 1064; background: #ffffff10;
   mask: url("assets/curl.svg") center / contain no-repeat;
 }
-.portfolio-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; min-height: calc(3.65rem + var(--portfolio-device) * 1.26); }
+.portfolio-layout { display: grid; grid-template-columns: 1.05fr .95fr; gap: 2rem; min-height: clamp(25rem, 36vw, 38rem); }
 .portfolio-copy { align-self: center; padding-block: 3.5rem; }
 .portfolio-name { font-weight: 500; color: var(--citrus); font-size: 1.1rem; margin-bottom: 1.3rem; }
 .portfolio-copy h2, .closing h2 { font-size: clamp(3.6rem, 5.9vw, 5.7rem); line-height: .99; letter-spacing: -.065em; }
 .portfolio-copy p:last-child { max-width: 35ch; margin-top: 1.5rem; font-size: clamp(1.12rem, 1.45vw, 1.3rem); line-height: 1.45; color: #dcddd7; }
-.portfolio-art { position: relative; }
-.portfolio-art img { position: absolute; width: var(--portfolio-device); left: 50%; top: 3.65rem; translate: -50% 0; height: auto; }
+.portfolio-art { align-self: center; margin: 0; padding-block: 2rem; }
+.portfolio-art img { display: block; width: 100%; height: auto; border-radius: 4% / 7.1%; }
 .membership {
-  display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "intro rates" "sample terms";
+  display: grid; grid-template-columns: 1.05fr .95fr; grid-template-areas: "intro rates" ". terms";
   gap: .85rem 2rem; padding-block: 2rem 2.3rem; position: relative; align-items: start;
 }
 .membership::before { content: ""; height: 1px; background: #ffffff2b; position: absolute; top: 0; inset-inline: var(--page-edge); }
@@ -176,7 +176,7 @@ h1 { font-size: clamp(4.6rem, 6.75vw, 6.45rem); font-weight: 600; line-height: 1
 .plans dd span { color: var(--on-dark); font-weight: 400; font-size: .97rem; letter-spacing: -.015em; white-space: nowrap; }
 .price-note, .sample-note { color: var(--on-dark); font-size: .875rem; line-height: 1.45; }
 .price-note { grid-area: terms; }
-.sample-note { grid-area: sample; }
+.sample-note { margin-top: .75rem; }
 
 .founder { padding: clamp(4.2rem,7.4vw,7.2rem) var(--page-edge); }
 .letter { max-width: 38rem; margin: auto; }
@@ -260,35 +260,37 @@ h1 { font-size: clamp(4.6rem, 6.75vw, 6.45rem); font-weight: 600; line-height: 1
   h1 { font-size: clamp(2.95rem,12.4vw,3.6rem); }
   .hero-deck { max-width: 30ch; margin: 1.03rem 0 1.18rem; font-size: 1.1rem; line-height: 1.42; }
   .store-link img { width: 8.75rem; }
-  .hero-product { --home-width: clamp(12rem,55vw,15.25rem); height: calc(var(--home-width) * 1.49); margin-top: 1.65rem; }
+  .hero-product { --home-width: min(75vw, clamp(12rem,55vw,15.25rem)); height: calc(var(--home-width) * 1.49); margin-top: 1.65rem; }
   .hero-phone { top: 0; bottom: auto; left: 55%; }
 
-  .tour-spread { grid-template-areas: "copy" "device"; grid-template-columns: 1fr; gap: 1.25rem; padding-top: 2.1rem; padding-bottom: 2.75rem; }
+  .tour-spread { grid-template-areas: "copy" "device"; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 2.1rem; padding-bottom: 2.75rem; }
   .tour-editorial { width: min(100%,30rem); justify-self: center; }
   .tour-picker { margin: 0 0 1.55rem; width: 100%; }
-  .tour-picker label > span { min-height: 44px; }
+  .tour-picker label > span { min-height: 44px; text-align: center; }
   .story h3 { font-size: clamp(2.2rem,9vw,2.65rem); max-width: 17ch; line-height: 1.04; }
   .story p { margin-top: .75rem; font-size: 1.07rem; max-width: 37ch; }
   .tour-art { width: min(100%,25rem); justify-self: center; }
   .tour-art::before { inset: 31% 0 6%; border-radius: 50% 50% 0 0 / 68% 68% 0 0; }
-  .tour-device { width: clamp(11.6rem,52.6vw,13.9rem); }
-  .portfolio { --portfolio-device: clamp(15.3rem, 68vw, 18.8rem); }
+  .tour-device { width: min(100%, clamp(11.6rem,52.6vw,13.9rem)); }
   .portfolio-layout { grid-template-columns: 1fr; gap: 1.8rem; min-height: 0; }
   .portfolio-copy { padding: 2.7rem 0 0; }
   .portfolio-name { font-size: 1rem; margin-bottom: .85rem; }
   .portfolio-copy h2 { font-size: clamp(2.9rem,12vw,3.6rem); }
   .portfolio-copy p:last-child { font-size: 1.08rem; max-width: 36ch; margin-top: 1rem; }
-  .portfolio-art { height: calc(var(--portfolio-device) * 1.26); }
-  .portfolio-art img { top: 0; }
+  .portfolio-art { width: min(100%, 30rem); justify-self: center; padding: 0 0 2rem; }
   .portfolio-poster::before { width: 125%; top: 26%; right: -33%; }
   .membership {
-    grid-template-columns: 1fr; grid-template-areas: "intro" "rates" "terms" "sample";
+    grid-template-columns: 1fr; grid-template-areas: "intro" "rates" "terms";
     gap: .65rem; padding-block: 1.6rem 1.85rem;
   }
+  .membership { container-type: inline-size; }
   .plans { margin-block: .55rem .2rem; }
+  @container (max-width: 16rem) {
+    .plans { grid-template-columns: 1fr; gap: .65rem; }
+    .plans > div + div { padding-left: 0; border-left: 0; }
+  }
   .plans dd { font-size: 2rem; }
   .membership-intro p { max-width: 44ch; }
-  .sample-note { margin-top: -.4rem; }
   .founder { padding-block: 3.8rem; }
   .letter h2 { font-size: clamp(2.7rem,10.6vw,3.4rem); }
   .help-grid { grid-template-columns: 1fr; gap: 1.65rem; }
@@ -317,10 +319,10 @@ h1 { font-size: clamp(4.6rem, 6.75vw, 6.45rem); font-weight: 600; line-height: 1
   @keyframes screen-in { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
   .tour-art::before { transition: transform .36s var(--ease); }
   .portfolio-copy h2 { transition: transform .36s var(--ease), opacity .3s ease-out; }
-  .portfolio-art img { transition: transform .42s var(--ease); }
+  .portfolio-art { transition: transform .42s var(--ease); }
   .tour-art.before-entry::before { transform: translateY(8px) scaleY(.965); transition: none; }
   .portfolio-copy h2.before-entry { transform: translateY(7px); opacity: .9; transition: none; }
-  .portfolio-art img.before-entry { transform: translateY(18px); transition: none; }
+  .portfolio-art.before-entry { transform: translateY(18px); transition: none; }
   .line > span { animation: headline-in .47s var(--ease) backwards; }
   .line:nth-child(2) > span { animation-delay: 84ms; }
   .hero-deck { animation: copy-in .35s 130ms var(--ease) backwards; }

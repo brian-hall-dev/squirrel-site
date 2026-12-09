@@ -1,7 +1,7 @@
 // App Store metadata uses this legacy fragment. The footer link also works
 // as an ordinary policy destination with scripting disabled.
 function openLegacyPrivacyLink() {
-  if (location.hash === '#privacy') location.replace(new URL('privacy.html', location.href));
+  if (location.hash === '#privacy' && document.querySelector('footer #privacy')) location.replace(new URL('privacy.html', location.href));
 }
 openLegacyPrivacyLink();
 window.addEventListener('hashchange', openLegacyPrivacyLink);
@@ -79,7 +79,7 @@ header.classList.add('pinned');
 updateHeader();
 window.addEventListener('scroll', updateHeader, {passive: true});
 
-if ('IntersectionObserver' in window) {
+if ('IntersectionObserver' in window && document.querySelector('.tour-device')) {
   const stage = document.querySelector('.tour-device');
   const observer = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
@@ -100,11 +100,22 @@ if ('IntersectionObserver' in window) {
         watcher.unobserve(entry.target);
       }
     }, {rootMargin: '0px 0px -5% 0px'});
-    for (const part of document.querySelectorAll('.tour-art, .portfolio-copy h2, .portfolio-art img')) {
+    for (const part of document.querySelectorAll('.tour-art, .portfolio-copy h2, .portfolio-art')) {
       if (part.getBoundingClientRect().top >= document.documentElement.clientHeight) {
         part.classList.add('before-entry');
         entrance.observe(part);
       }
+    }
+  }
+}
+
+// Directory links use the public canonical paths over HTTP and open directly from disk for review.
+if (location.protocol === 'file:') {
+  for (const link of document.links) {
+    const target = new URL(link.href);
+    if (target.protocol === 'file:' && target.pathname.endsWith('/')) {
+      target.pathname += 'index.html';
+      link.href = target.href;
     }
   }
 }

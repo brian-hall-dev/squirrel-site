@@ -8,30 +8,62 @@
   <link rel="icon" type="image/png" sizes="64x64" href="assets/icon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="canonical" href="https://withsquirrel.app/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy policy · Squirrel">
+  <meta property="og:description" content="How Squirrel handles your financial record, iCloud sync, price lookups, purchases and support requests.">
+  <meta property="og:url" content="https://withsquirrel.app/privacy.html">
+  <meta property="og:image" content="https://withsquirrel.app/assets/social.jpg">
+  <meta property="og:image:alt" content="Squirrel’s mountain terrace at dusk">
+  <link rel="stylesheet" href="guides.css">
+  <script src="site.js" defer></script>
 </head>
-<body class="legal-page">
+<body class="legal-page inside">
   <a class="skip" href="#main">Skip to privacy policy</a>
-  <header class="legal-nav wrap">
-    <a href="./" aria-label="Squirrel home"><img class="brand" src="assets/lockup-light.svg" width="140" height="32" alt="Squirrel"></a>
-    <a href="./#support">Support</a>
+  <header class="masthead" id="top">
+    <div class="wrap nav-inner">
+      <a class="home-link" href="./" aria-label="Squirrel home"><img class="brand" src="assets/lockup-dark.svg" alt="Squirrel" width="146" height="34"></a>
+      <nav class="desktop-nav" aria-label="Main">
+        <a href="./#how-it-works">How it works</a>
+        <a href="./#portfolio">Portfolio</a>
+        <a href="guides/">Guides</a>
+        <a href="./#support">Support</a>
+        <a class="nav-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
+      </nav>
+      <details class="mobile-nav">
+        <summary><span class="when-closed">Menu</span><span class="when-open">Close</span><span class="menu-icon" aria-hidden="true"></span></summary>
+        <nav aria-label="Mobile">
+          <div class="menu-links">
+            <a href="./#how-it-works">How it works</a>
+            <a href="./#portfolio">Portfolio</a>
+            <a href="guides/">Guides</a>
+        <a href="./#support">Support</a>
+            <a class="menu-download" href="https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&amp;ct=v2_website&amp;mt=8">Get Squirrel</a>
+          </div>
+        </nav>
+      </details>
+    </div>
   </header>
-  <main id="main" class="legal-content">
+  <main id="main" tabindex="-1" class="legal-content">
     <h1>Privacy policy</h1>
-    <p>Updated December 6, 2026. This policy covers the current iPhone app and the upcoming Squirrel 2.0.</p>
+    <p>Revised <time datetime="2026-12-09">December 9, 2026</time>.</p>
+    <p>This policy covers Squirrel for iPhone, including version 2.0 and the earlier price lookups described below.</p>
     <p>Squirrel has no advertising, third-party analytics or separate login. We don’t track you across other companies’ apps or websites.</p>
 
     <section aria-labelledby="records">
       <h2 id="records">Your record and iCloud</h2>
       <p>Your iPhone saves the amounts you choose to set aside, your sessions, the investments you enter and any corrections. Where iCloud sync is available, these records can also be stored in your private iCloud database and appear on devices using the same Apple Account. Apple handles your iCloud sign-in.</p>
       <p>You keep control of your money. Squirrel doesn’t charge for an unlock, hold or transfer funds, connect to your financial accounts or place trades. If you open your brokerage from Squirrel, you make the investment there yourself.</p>
+      <p>If you choose partial recording, Squirrel checks whether new financial records can be enrolled. Squirrel also checks availability before accepting a new commitment into an enrolled record. These checks contact a separate service hosted by Cloudflare. The checks send no financial entry, Apple Account identifier or credential. Eligible records are written to your private iCloud database. Cloudflare processes network information needed to deliver the availability check.</p>
       <h3>Screen Time and reminders</h3>
       <p>With your permission, Squirrel uses Apple’s Screen Time controls to protect the apps you choose. Your selection and nicknames are kept on the device. A saved session can include an identifier Apple supplies for the selected app. If you turn on a weekly reminder, iOS schedules it locally.</p>
     </section>
 
     <section aria-labelledby="lookups">
       <h2 id="lookups">Price and company lookups</h2>
-      <p>For prices and company names, version 1.0.1 sends a ticker symbol through our Cloudflare relay to Finnhub. In 2.0, company names come from the app’s catalogue. For eligible Portfolio estimates, the relay requests prices from Finazon using the ticker and a time window. These requests exclude your balances, share quantities, protected apps and Apple Account identifier.</p>
-      <p>Cloudflare receives network information, including your IP address, to deliver requests and limit excessive traffic. We keep logging, tracing and issue reporting turned off in the quote relay’s Cloudflare settings, with no log or trace export destinations configured for the relay. These settings apply to our relay. Cloudflare and the pricing providers may also process operational information.</p>
+      <p>For prices and company names, version 1.0.1 sends a ticker symbol through our Cloudflare relay to Finnhub. In 2.0, company names come from the app’s catalogue. The relay uses Finazon for eligible price estimates. A current quote can request a ticker and the latest completed minute of regular trading. To reconstruct chart history, the app can request a ticker for a shared window of market dates. Squirrel uses your holdings on each date to calculate their value on your device.</p>
+      <p>When you ask for a share suggestion for an earlier investment, the app may request prices for the trading session corresponding to the date you entered and a group of catalogue listings. Market requests exclude the dollars you recorded, your balances, share quantities, protected apps and Apple Account identifier.</p>
+      <p>Cloudflare receives network information, including your IP address, to deliver requests and limit excessive traffic. We keep logging, tracing and issue reporting turned off in the quote relay’s Cloudflare settings, with no log or trace export destinations configured for the relay. Squirrel’s App Store disclosure of “Other Data Types” linked to you for app functionality covers IP-based request handling and rate limiting. Cloudflare and the pricing providers may also process operational information. We have not confirmed how long providers retain that information.</p>
     </section>
 
     <section aria-labelledby="purchases">
@@ -42,21 +74,20 @@
     <section aria-labelledby="recovery">
       <h2 id="recovery">Backups and deletion</h2>
       <p>Squirrel can keep local recovery copies. Removing the app can leave records in private iCloud, in device backups or on another device. Previously synced entries may appear again after a reinstall.</p>
-      <p>In 2.0, new Portfolio chart values are saved on the iPhone that observed them. They’re excluded from private iCloud sync, Squirrel’s financial backups and device backups. Reinstalling can lose these chart points. Their display depends on current market-data access.</p>
+      <p>Squirrel 2.0 keeps a protected cache of calculated position values and related quantities on this iPhone. These chart data are excluded from private iCloud sync, Squirrel’s financial backups and device backups. Removing the app can lose saved observations. Squirrel may calculate some earlier values again using your available financial record and eligible historical prices. Coverage and current market-data access determine what can be shown.</p>
       <p>Where available, Reset all data clears the local financial record and settings. Deletions may sync to other devices. Some recovery copies can remain. If an entry is pending, <a href="support.html#pending">check the original recording</a> before resetting or removing the app.</p>
     </section>
 
     <section aria-labelledby="website">
       <h2 id="website">This website and support</h2>
       <p>This site uses no analytics, advertising scripts or cookies of its own. GitHub Pages hosts it and records visitors’ IP addresses for security. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>.</p>
-      <p>If you email Brian, he receives your email address and whatever you choose to share. Support correspondence is kept only as long as reasonably necessary to handle the request and any follow-up. Please leave out passwords and private financial records.</p>
-      <p>For privacy questions or help with deletion, email <a href="mailto:brianrhall.design@gmail.com">brianrhall.design@gmail.com</a>.</p>
+      <p>Brian uses Zoho Mail to receive and reply to support and privacy inquiries. Zoho processes your email address, message and any attachments you send. Brian keeps correspondence only as long as reasonably necessary to resolve your request, handle relevant follow-up and meet applicable legal obligations. Please leave out passwords and private financial records.</p>
+      <p>For privacy questions or help with deletion, email <a data-privacy-email="address" href="mailto:privacy@withsquirrel.app">privacy@withsquirrel.app</a>.</p>
     </section>
   </main>
-  <footer class="legal-footer wrap">
-    <a href="./">Squirrel home</a>
-    <a href="./#support">Support</a>
-    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+  <footer class="footer">
+    <div class="wrap footer-inner"><p>© 2026 Brian Hall</p><nav aria-label="Footer"><a href="privacy.html">Privacy Policy</a><a href="guides/">Guides</a>
+        <a href="./#support">Support</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a></nav></div>
   </footer>
 </body>
 </html>
