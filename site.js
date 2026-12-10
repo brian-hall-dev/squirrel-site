@@ -12,14 +12,18 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Keep native details/summary behavior as the fallback. During a closing
 // animation the panel remains painted, but its links no longer receive focus.
-function disclosure(details, panel, isMenu = false) {
+function disclosure(details, panel) {
   const summary = details.querySelector('summary');
   let animation;
   let expanded = details.open;
 
   function setOpen(open, animate) {
     const height = details.open ? panel.getBoundingClientRect().height : 0;
-    animation?.cancel();
+    if (animation) {
+      animation.onfinish = null;
+      animation.cancel();
+      animation = undefined;
+    }
     expanded = open;
     panel.inert = !open;
     summary.setAttribute('aria-expanded', String(open));
@@ -29,10 +33,15 @@ function disclosure(details, panel, isMenu = false) {
     }
     details.open = true;
     const end = open ? panel.scrollHeight : 0;
-    animation = panel.animate([{height: height + 'px'}, {height: end + 'px'}], {
-      duration: isMenu ? (open ? 235 : 175) : 185,
-      easing: 'cubic-bezier(.32,.72,0,1)', fill: 'both'
-    });
+    try {
+      animation = panel.animate([{height: height + 'px'}, {height: end + 'px'}], {
+        duration: open ? 240 : 170,
+        easing: 'cubic-bezier(.32,.72,0,1)', fill: 'both'
+      });
+    } catch {
+      details.open = open;
+      return;
+    }
     animation.onfinish = () => {
       details.open = open;
       animation.cancel();
@@ -40,6 +49,9 @@ function disclosure(details, panel, isMenu = false) {
     };
   }
 
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches && animation) setOpen(expanded, false);
+  });
   summary.addEventListener('click', event => {
     event.preventDefault();
     setOpen(!expanded, event.detail !== 0);
@@ -51,10 +63,7 @@ function disclosure(details, panel, isMenu = false) {
   };
 }
 
-const closeMenu = disclosure(menu, menu.querySelector('nav'), true);
-for (const question of document.querySelectorAll('.questions details')) {
-  disclosure(question, question.querySelector('.answer'));
-}
+const closeMenu = disclosure(menu, menu.querySelector('nav'));
 menu.addEventListener('click', event => {
   const link = event.target.closest('a');
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -79,36 +88,6 @@ header.classList.add('pinned');
 updateHeader();
 window.addEventListener('scroll', updateHeader, {passive: true});
 
-if ('IntersectionObserver' in window && document.querySelector('.tour-device')) {
-  const stage = document.querySelector('.tour-device');
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    observer.disconnect();
-    for (const screen of stage.querySelectorAll('img')) {
-      screen.loading = 'eager';
-      screen.decode().catch(() => {});
-    }
-  }, {rootMargin: '400px'});
-  observer.observe(stage);
-
-  // The heading and chart enter separately on narrow screens.
-  if (!reducedMotion.matches) {
-    const entrance = new IntersectionObserver((entries, watcher) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.remove('before-entry');
-        watcher.unobserve(entry.target);
-      }
-    }, {rootMargin: '0px 0px -5% 0px'});
-    for (const part of document.querySelectorAll('.tour-art, .portfolio-copy h2, .portfolio-art')) {
-      if (part.getBoundingClientRect().top >= document.documentElement.clientHeight) {
-        part.classList.add('before-entry');
-        entrance.observe(part);
-      }
-    }
-  }
-}
-
 // Directory links use the public canonical paths over HTTP and open directly from disk for review.
 if (location.protocol === 'file:') {
   for (const link of document.links) {
@@ -118,4 +97,62 @@ if (location.protocol === 'file:') {
       link.href = target.href;
     }
   }
+}
+
+// Keep the link navigable in browsers without native modal dialogs.
+const filmDialog = document.querySelector('.film-dialog');
+if (filmDialog && typeof filmDialog.showModal === 'function') {
+  const trigger = document.querySelector('.film-link');
+  const closeButton = filmDialog.querySelector('button');
+  const video = filmDialog.querySelector('video');
+  let returnPosition;
+  let transition;
+  let closing = false;
+  let backdropPress = false;
+  trigger.setAttribute('aria-haspopup', 'dialog');
+
+  function dismiss() {
+    if (!filmDialog.open || closing) return;
+    closing = true;
+    video.pause();
+    transition?.cancel();
+    if (reducedMotion.matches || !filmDialog.animate) {
+      filmDialog.close();
+      return;
+    }
+    filmDialog.classList.add('is-closing');
+    transition = filmDialog.animate([{opacity: 1}, {opacity: 0}], {duration: 135, easing: 'ease-in', fill: 'both'});
+    transition.onfinish = () => filmDialog.close();
+  }
+
+  trigger.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    returnPosition = [scrollX, scrollY];
+    filmDialog.showModal();
+    event.preventDefault();
+    closeButton.focus({preventScroll: true});
+    if (!video.hasAttribute('src')) video.src = trigger.href;
+    if (!reducedMotion.matches && filmDialog.animate) {
+      transition = filmDialog.animate([{transform: 'translateY(5px)'}, {transform: 'none'}],
+        {duration: 180, easing: 'ease-out'});
+    }
+    video.play().catch(() => {}); // Native controls remain usable when playback requires a second tap.
+  });
+  closeButton.addEventListener('click', dismiss);
+  filmDialog.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+  filmDialog.addEventListener('pointerdown', event => { backdropPress = event.target === filmDialog; });
+  filmDialog.addEventListener('click', event => { if (backdropPress && event.target === filmDialog) dismiss(); });
+  filmDialog.addEventListener('close', () => {
+    transition?.cancel();
+    filmDialog.classList.remove('is-closing');
+    closing = false;
+    video.pause();
+    trigger.focus({preventScroll: true});
+    if (returnPosition) window.scrollTo({left: returnPosition[0], top: returnPosition[1], behavior: 'instant'});
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (!reducedMotion.matches || !filmDialog.open) return;
+    transition?.cancel();
+    if (closing) filmDialog.close();
+  });
 }

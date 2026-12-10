@@ -38,9 +38,14 @@
 .prose figcaption { margin-top: .55rem; }
 .article-cta a { background: var(--citrus); color: var(--ink); border-radius: 2rem; padding: .7rem 1.25rem; margin: 0; text-decoration: none; }
 .article-cta a:hover { text-decoration: underline; }
-.tour-guide { display:inline-block; margin-top:1rem; }
-.film-link { display:block; width:fit-content; padding-block:.7rem; }
-.tour-device .display { mask: none; }
+.tour-guide, .feature a {
+  display: inline-block; min-height: 44px; margin-top: .75rem; padding-block: .55rem;
+  text-decoration: none; font-weight: 600; text-wrap: pretty;
+}
+.tour-guide::after { content: " →" / ""; white-space: nowrap; }
+@media (hover: hover) {
+  .tour-guide:hover, .feature a:hover { text-decoration: underline; }
+}
 @media (max-width: 720px) {
   .feature, .reading-grid { grid-template-columns: 1fr; }
   .feature { gap: 1.4rem; }
