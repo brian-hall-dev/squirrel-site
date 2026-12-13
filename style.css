@@ -242,6 +242,7 @@ h1 { font-size: clamp(4.6rem, 6.45vw, 6.1rem); font-weight: 600; line-height: 1;
 .footer-inner { position: relative; display: flex; justify-content: space-between; align-items: center; padding-block: 1.35rem; }
 .footer-inner::before { content: ""; position: absolute; top: 0; inset-inline: var(--page-edge); height: 1px; background: #1b1d1e38; }
 .footer nav { display: flex; gap: clamp(1rem,2.3vw,2.2rem); }
+.footer-links { display: grid; justify-items: end; }
 .footer a, .footer p { font-size: .91rem; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 
@@ -333,6 +334,7 @@ h1 { font-size: clamp(4.6rem, 6.45vw, 6.1rem); font-weight: 600; line-height: 1;
   }
   .footer-inner { align-items: start; flex-direction: column-reverse; gap: .18rem; padding-block: .55rem 1.35rem; }
   .footer nav { gap: 1.45rem; }
+  .footer-links { justify-items: start; max-width: 100%; }
 }
 @media (hover: hover) {
   .desktop-nav a:not(.nav-download):hover, .menu-links a:hover { color: var(--citrus); }

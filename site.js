@@ -1,7 +1,40 @@
+// The brand and founder X profiles have separate Apple campaigns.
+const socialCampaigns = new Map([
+  ['tiktok', 'https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&ct=v2_tiktok&mt=8'],
+  ['instagram', 'https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&ct=v2_instagram&mt=8'],
+  ['x', 'https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&ct=v2_x_brand&mt=8'],
+  ['x_founder', 'https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&ct=v2_x_founder&mt=8'],
+  ['youtube', 'https://apps.apple.com/app/apple-store/id6803664355?pt=129273880&ct=v2_youtube&mt=8']
+]);
+
+function applySocialSource() {
+  const params = new URLSearchParams(location.search);
+  const sources = params.getAll('utm_source');
+  const media = params.getAll('utm_medium');
+  if (sources.length !== 1 || media.length !== 1 || media[0] !== 'organic_social') return;
+  const source = sources[0];
+  const campaign = socialCampaigns.get(source);
+  if (!campaign) return;
+  for (const link of document.querySelectorAll('a[href]')) {
+    const target = new URL(link.href);
+    if (target.origin === 'https://apps.apple.com' && target.pathname === '/app/apple-store/id6803664355') {
+      link.href = campaign;
+    } else if (target.origin === location.origin && target.protocol === location.protocol &&
+               (target.pathname.endsWith('/') || target.pathname.endsWith('.html')) &&
+               !link.getAttribute('href').startsWith('#')) {
+      target.searchParams.set('utm_source', source);
+      target.searchParams.set('utm_medium', 'organic_social');
+      link.href = target.href;
+    }
+  }
+}
+applySocialSource();
+
 // App Store metadata uses this legacy fragment. The footer link also works
 // as an ordinary policy destination with scripting disabled.
 function openLegacyPrivacyLink() {
-  if (location.hash === '#privacy' && document.querySelector('footer #privacy')) location.replace(new URL('privacy.html', location.href));
+  const policy = document.querySelector('footer #privacy');
+  if (location.hash === '#privacy' && policy) location.replace(policy.href);
 }
 openLegacyPrivacyLink();
 window.addEventListener('hashchange', openLegacyPrivacyLink);
