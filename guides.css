@@ -5,9 +5,7 @@
 .library h1, .article-head h1 { font-size: clamp(2.8rem,6.9vw,6.1rem); letter-spacing: -.064em; line-height: .99; }
 .library-lead { color: var(--muted); font-size: clamp(1.12rem,2vw,1.4rem); margin: 1rem 0 2.4rem; }
 .feature { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--rule); align-items: center; padding-block: 1.5rem; gap: clamp(2rem,5vw,5.5rem); }
-.feature-art { position: relative; overflow: hidden; isolation: isolate; display: flex; justify-content: center; background: var(--ink); border-radius: .35rem; aspect-ratio: 1.6; }
-.feature-art::before { content: ''; position: absolute; inset: -11% -3% -34% 28%; background: url("assets/curl.svg") center / contain no-repeat; }
-.feature-art img { position: relative; width: 62%; height: auto; align-self: start; margin-top: 9%; transform: rotate(-5deg); }
+.guide-thumbnail { display: block; width: 100%; height: auto; border-radius: .35rem; }
 .topic { font-size: .89rem; font-weight: 600; letter-spacing: .015em; display: flex; align-items: center; gap: .6rem; }
 .topic::before { content: ''; width: 1.65rem; height: .35rem; background: var(--citrus); border-bottom: 1px solid #7b8854; }
 .feature h2 { font-size: clamp(1.95rem,3.4vw,3.2rem); margin: .75rem 0; }
