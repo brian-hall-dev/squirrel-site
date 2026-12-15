@@ -21,7 +21,9 @@
   <link rel="canonical" href="https://withsquirrel.app/">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guides.css">
+  <link rel="stylesheet" href="calculator.css">
   <script src="site.js" defer></script>
+  <script src="calculator.js" defer></script>
   <script defer fetchpriority="low" src="assets/gsap-3.15.0/gsap.min.js"></script>
   <script defer fetchpriority="low" src="assets/gsap-3.15.0/ScrollTrigger.min.js"></script>
   <script defer fetchpriority="low" src="assets/gsap-3.15.0/SplitText.min.js"></script>
@@ -96,6 +98,48 @@
               <img class="screen quick" src="assets/quick-800.webp" srcset="assets/quick-480.webp 480w, assets/quick-800.webp 800w" sizes="(max-width: 720px) 222px, 290px" width="480" height="990" alt="Quick Access settings show the visit length and shared daily visit allowance." loading="lazy">
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen-time-calculator" id="screen-time-calculator" aria-labelledby="calculator-title">
+      <div class="wrap calculator-page">
+        <noscript><p class="calculator-noscript">Enable JavaScript to change the calculator. This example uses four hours a day and a 30-minute daily reduction.</p></noscript>
+        <div class="calculator-layout">
+          <div class="calculator-controls">
+            <header class="calculator-heading">
+              <h2 id="calculator-title">Screen time calculator</h2>
+            </header>
+            <section class="calculator-inputs" aria-labelledby="daily-heading">
+              <div class="daily-control-row">
+                <h3 id="daily-heading">Daily screen time</h3>
+                <div class="time-fields">
+                  <label for="daily-hours"><input id="daily-hours" type="number" inputmode="numeric" min="0" max="24" step="1" value="4" disabled><span aria-hidden="true">h</span><span class="sr-only">hours</span></label>
+                  <label for="daily-minutes"><input id="daily-minutes" type="number" inputmode="numeric" min="0" max="59" step="1" value="0" disabled><span aria-hidden="true">min</span><span class="sr-only">minutes</span></label>
+                </div>
+              </div>
+              <label class="sr-only" for="daily-range">Daily screen time in minutes</label>
+              <input class="calculator-range" id="daily-range" type="range" min="0" max="1440" step="15" value="240" aria-valuetext="4 hours" disabled>
+            </section>
+            <section class="calculator-reduction" aria-labelledby="reduction-heading">
+              <div class="reduction-label"><h3 id="reduction-heading"><label for="reduction-range">Cut back per day</label></h3><output id="reduction-value" for="reduction-range">30 min</output></div>
+              <input class="calculator-range" id="reduction-range" type="range" min="0" max="240" step="15" value="30" aria-valuetext="30 minutes" disabled>
+              <div class="reduction-result"><strong id="saved-days">7.6 days</strong><span>less screen time per year</span></div>
+              <p class="sr-only" id="reduction-announcement" aria-live="polite" aria-atomic="true"></p>
+            </section>
+          </div>
+          <section class="calculator-results" aria-labelledby="result-heading">
+            <h3 id="result-heading">In one year, that adds up to</h3>
+            <div class="year-headline"><strong id="year-days">60.8</strong><span>days</span></div>
+            <div class="year-grid" id="year-grid" aria-hidden="true"><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="full"></span><span class="partial" style="--fill:83.3333%"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="year-legend"><span><i class="legend-active"></i> Screen time</span><span><i></i> Remaining time</span></div>
+            <dl class="result-metrics">
+              <div><dt>Per week</dt><dd id="week-hours">28 h</dd></div>
+              <div><dt>Per month (avg.)</dt><dd id="month-hours">121.7 h</dd></div>
+              <div><dt>Per year</dt><dd id="year-hours">1,460 h</dd></div>
+            </dl>
+            <p class="sr-only" id="result-announcement" aria-live="polite" aria-atomic="true"></p>
+          </section>
         </div>
       </div>
     </section>
