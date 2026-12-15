@@ -100,7 +100,7 @@ summary::-webkit-details-marker { display: none; }
 }
 .hero {
   display: grid; grid-template-columns: 1.1fr .9fr; align-items: center;
-  min-height: clamp(39rem, 49vw, 47rem); padding-top: var(--header-height); position: relative;
+  min-height: 100vh; min-height: 100svh; padding-top: var(--header-height); position: relative;
 }
 .hero-copy { position: relative; z-index: 1; padding-block: 2.5rem 4.5rem; }
 h1 { font-size: clamp(4.6rem, 6.45vw, 6.1rem); font-weight: 600; line-height: 1; letter-spacing: -.065em; }
@@ -248,7 +248,7 @@ h1 { font-size: clamp(4.6rem, 6.45vw, 6.1rem); font-weight: 600; line-height: 1;
 
 @media (min-width: 721px) and (max-width: 940px) {
   :root { --page-edge: 4vw; }
-  .hero { min-height: 35rem; grid-template-columns: 1.13fr .87fr; }
+  .hero { grid-template-columns: 1.13fr .87fr; }
   h1 { font-size: clamp(3.65rem,7.25vw,4.7rem); }
   .tour-spread { gap: 2rem; }
   .portfolio-copy h2 { font-size: 3.65rem; }
@@ -283,13 +283,13 @@ h1 { font-size: clamp(4.6rem, 6.45vw, 6.1rem); font-weight: 600; line-height: 1;
   .menu-links .menu-download { color: var(--citrus); }
   .opening::after { background: linear-gradient(180deg,rgb(17 19 28 / .50),rgb(18 18 26 / .40) 34%,rgb(18 18 26 / .07) 68%,transparent); }
   .landscape img { object-position: center 67%; }
-  .hero { min-height: 0; display: block; padding-top: calc(var(--header-height) + 1.95rem); }
+  .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: calc(var(--header-height) + 1.95rem); }
   .hero-copy { padding: 0; }
   h1 { font-size: clamp(2.55rem,11.6vw,3.85rem); }
   .hero-deck { max-width: 30ch; margin: 1.03rem 0 1.18rem; font-size: 1.1rem; line-height: 1.42; }
   .store-link img { width: 8.75rem; }
-  .hero-product { --home-width: min(75vw, clamp(12rem,55vw,15.25rem)); height: calc(var(--home-width) * 1.49); margin-top: 1.65rem; }
-  .hero-phone { top: 0; bottom: auto; left: 55%; }
+  .hero-product { --home-width: min(75vw, clamp(12rem,55vw,15.25rem)); flex: 1 0 calc(var(--home-width) * 1.49); margin-top: 1.65rem; }
+  .hero-phone { top: auto; bottom: min(0px, calc(100% - var(--home-width) * 2.0625)); left: 55%; }
 
   .tour-spread { grid-template-areas: "copy" "device"; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding-top: 2.1rem; padding-bottom: 2.75rem; }
   .tour-editorial { width: min(100%,30rem); justify-self: center; }
